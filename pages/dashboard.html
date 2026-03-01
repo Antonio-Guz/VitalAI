@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalAI - Dashboard</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar izquierdo -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="sidebar-logo">VitalAI</h1>
+                <p class="sidebar-version">v1.0.0</p>
+            </div>
+
+            <!-- Perfil del usuario -->
+            <div class="user-profile" id="userProfile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                    <h3 class="user-name" id="userName">Cargando...</h3>
+                    <p class="user-email" id="userEmail">cargando@email.com</p>
+                </div>
+            </div>
+
+            <!-- Navegación principal -->
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item" data-page="dashboard-inicio">
+                        <a href="javascript:void(0);" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Inicio</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="actividad-fisica">
+                        <a href="javascript:void(0);" class="nav-link">
+                            <i class="fas fa-running"></i>
+                            <span>Actividad Física</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="habitos">
+                        <a href="javascript:void(0);" class="nav-link">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Hábitos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="progreso">
+                        <a href="javascript:void(0);" class="nav-link">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Progreso</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="bienestar-emocional">
+                        <a href="javascript:void(0);" class="nav-link">
+                            <i class="fas fa-heart"></i>
+                            <span>Bienestar Emocional</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="asistente">
+                        <a href="javascript:void(0);" class="nav-link">
+                            <i class="fas fa-robot"></i>
+                            <span>Asistente IA</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="nav-divider"></div>
+
+                <!-- Módulos secundarios -->
+                <ul class="nav-menu">
+                    <li class="nav-item" data-page="perfil">
+                        <a href="javascript:void(0);" class="nav-link">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Perfil</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="configuracion">
+                        <a href="javascript:void(0);" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Configuración</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Footer del sidebar -->
+            <div class="sidebar-footer">
+                <div class="footer-item">
+                    <i class="fas fa-moon"></i>
+                    <span>Modo oscuro</span>
+                    <label class="switch">
+                        <input type="checkbox" id="darkModeToggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <a href="javascript:void(0);" class="footer-item logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar sesión</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Contenido principal dinámico -->
+        <main class="main-content" id="mainContent">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Cargando dashboard...</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

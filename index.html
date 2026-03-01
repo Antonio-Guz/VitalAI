@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalAI - Bienvenido</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/index.css">
+    <!-- Font Awesome para iconos (opcional) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="index-container">
+        <!-- Contenido principal centrado -->
+        <div class="content">
+            <h1 class="logo">VitalAI</h1>
+            
+            <p class="tagline">
+                Tu bienestar integral,<br>
+                potenciado por inteligencia artificial
+            </p>
+            
+            <div class="buttons">
+                <a href="pages/registro.html" class="btn-primary">
+                    Regístrate gratis
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="login-link">
+                <p>¿Ya tienes una cuenta? <a href="pages/login.html">Inicia sesión</a></p>
+            </div>
+        </div>
+        
+        <!-- Footer simple -->
+        <footer class="index-footer">
+            <p>&copy; 2026 VitalAI. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Redirección automática si ya hay sesión activa
+        (function() {
+            const user = localStorage.getItem('vitalai_user');
+            if (user) {
+                window.location.href = 'pages/dashboard.html';
+            }
+        })();
+    </script>
+</body>
+</html>

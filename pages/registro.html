@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalAI - Crear cuenta</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/registro.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Panel izquierdo - Branding (igual que login) -->
+        <div class="auth-brand">
+            <div class="brand-content">
+                <h1 class="brand-logo">VitalAI</h1>
+                <p class="brand-tagline">Comienza tu viaje hacia una vida más saludable</p>
+                
+                <div class="brand-features">
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>100% gratuito</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Sin compromisos</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Cancela cuando quieras</span>
+                    </div>
+                </div>
+                
+                <div class="brand-testimonial">
+                    <p>"Empecé como principiante y hoy no dejo de usarla"</p>
+                    <span>- Carlos, usuario desde 2026</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Panel derecho - Formulario de registro -->
+        <div class="auth-form">
+            <div class="form-wrapper">
+                <div class="form-header">
+                    <h2>Crear tu cuenta</h2>
+                    <p>Empieza gratis, mejora para siempre 🚀</p>
+                </div>
+                
+                <!-- Barra de progreso del registro -->
+                <div class="register-progress">
+                    <div class="progress-step active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-label">Datos</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-label">Preferencias</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-label">Listo</span>
+                    </div>
+                </div>
+                
+                <!-- PASO 1: Datos básicos -->
+                <form id="registroForm" onsubmit="handleRegistro(event)">
+                    <div id="step1" class="form-step active">
+                        <div class="input-group">
+                            <label for="nombre">
+                                <i class="fas fa-user"></i>
+                                Nombre completo
+                            </label>
+                            <input type="text" id="nombre" name="nombre" 
+                                   placeholder="Ej. Juan Pérez" 
+                                   value="Usuario Demo"
+                                   required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i>
+                                Correo electrónico
+                            </label>
+                            <input type="email" id="email" name="email" 
+                                   placeholder="ejemplo@correo.com" 
+                                   value="usuario@demo.com"
+                                   required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i>
+                                Contraseña
+                            </label>
+                            <div class="password-field">
+                                <input type="password" id="password" name="password" 
+                                       placeholder="••••••••" 
+                                       value="demo123"
+                                       required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar"></div>
+                                <span class="strength-text">Débil</span>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="confirm-password">
+                                <i class="fas fa-lock"></i>
+                                Confirmar contraseña
+                            </label>
+                            <div class="password-field">
+                                <input type="password" id="confirm-password" name="confirm-password" 
+                                       placeholder="••••••••" 
+                                       value="demo123"
+                                       required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('confirm-password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="input-group half">
+                                <label for="edad">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    Edad
+                                </label>
+                                <input type="number" id="edad" name="edad" 
+                                       placeholder="25" 
+                                       min="13" max="100" 
+                                       value="30"
+                                       required>
+                            </div>
+                            
+                            <div class="input-group half">
+                                <label for="genero">
+                                    <i class="fas fa-venus-mars"></i>
+                                    Género
+                                </label>
+                                <select id="genero" name="genero" required>
+                                    <option value="" disabled>Selecciona</option>
+                                    <option value="masculino" selected>Masculino</option>
+                                    <option value="femenino">Femenino</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- PASO 2: Preferencias (oculto inicialmente) -->
+                    <div id="step2" class="form-step">
+                        <div class="input-group">
+                            <label for="nivel-actividad">
+                                <i class="fas fa-running"></i>
+                                Nivel de actividad física
+                            </label>
+                            <select id="nivel-actividad" name="nivel-actividad" required>
+                                <option value="" disabled>Selecciona tu nivel</option>
+                                <option value="sedentario" selected>Sedentario (poco ejercicio)</option>
+                                <option value="ligero">Ligero (1-2 días/semana)</option>
+                                <option value="moderado">Moderado (3-4 días/semana)</option>
+                                <option value="activo">Activo (5+ días/semana)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="objetivo">
+                                <i class="fas fa-bullseye"></i>
+                                Objetivo principal
+                            </label>
+                            <select id="objetivo" name="objetivo" required>
+                                <option value="" disabled>¿Qué quieres lograr?</option>
+                                <option value="perder-peso" selected>Perder peso</option>
+                                <option value="ganar-musculo">Ganar músculo</option>
+                                <option value="mejorar-salud">Mejorar salud general</option>
+                                <option value="reducir-estres">Reducir estrés</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label><i class="fas fa-clock"></i> Tiempo disponible (diario)</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="tiempo" value="15" checked>
+                                    <span>15 min</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="tiempo" value="30">
+                                    <span>30 min</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="tiempo" value="45">
+                                    <span>45+ min</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- PASO 3: Confirmación (oculto inicialmente) -->
+                    <div id="step3" class="form-step">
+                        <div class="confirmation-box">
+                            <i class="fas fa-check-circle" style="color: #00C851; font-size: 4rem; margin-bottom: 20px;"></i>
+                            <h3>¡Todo listo!</h3>
+                            <p>Revisa que tus datos sean correctos antes de finalizar</p>
+                            
+                            <div class="data-summary" id="dataSummary">
+                                <!-- Se llenará con JS -->
+                            </div>
+                        </div>
+                        
+                        <div class="terms-section">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="terminos" name="terminos" checked required>
+                                <span class="checkmark"></span>
+                                <span class="terms-text">
+                                    Acepto los <a href="#">Términos y condiciones</a> y la 
+                                    <a href="#">Política de privacidad</a>
+                                </span>
+                            </label>
+                            
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="newsletter" name="newsletter" checked>
+                                <span class="checkmark"></span>
+                                <span class="terms-text">
+                                    Deseo recibir consejos y novedades (opcional)
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Navegación entre pasos -->
+                    <div class="step-navigation">
+                        <button type="button" id="prevBtn" class="btn-secondary" onclick="prevStep()" disabled>
+                            <i class="fas fa-arrow-left"></i> Anterior
+                        </button>
+                        
+                        <button type="button" id="nextBtn" class="btn-primary" onclick="nextStep()">
+                            Siguiente <i class="fas fa-arrow-right"></i>
+                        </button>
+                        
+                        <button type="submit" id="submitBtn" class="btn-primary" style="display: none;">
+                            <i class="fas fa-check"></i> Crear cuenta
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="auth-redirect">
+                    <p>¿Ya tienes una cuenta? <a href="login.html">Inicia sesión</a></p>
+                </div>
+                
+                <div class="auth-footer">
+                    <a href="#">Términos</a>
+                    <span>•</span>
+                    <a href="#">Privacidad</a>
+                    <span>•</span>
+                    <a href="#">Ayuda</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/registro.js"></script>
+</body>
+</html>

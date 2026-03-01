@@ -1,0 +1,71 @@
+/* styles.css - Variables globales y reset */
+:root {
+    --primary-dark: #06141B;
+    --secondary-dark: #11212D;
+    --accent-dark: #253745;
+    --accent-medium: #4A5C6A;
+    --accent-light: #9BA8AB;
+    --background-light: #CCD0CF;
+    
+    --text-light: #FFFFFF;
+    --text-dark: #06141B;
+    --text-muted: #9BA8AB;
+    
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 8px rgba(0,0,0,0.15);
+    --shadow-lg: 0 8px 16px rgba(0,0,0,0.2);
+    
+    --border-radius: 12px;
+    --border-radius-sm: 6px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--primary-dark);
+    color: var(--text-light);
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Botones globales */
+.btn-primary {
+    background-color: var(--accent-medium);
+    color: var(--text-light);
+    border: none;
+    padding: 12px 32px;
+    border-radius: var(--border-radius);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-light);
+    color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Links */
+a {
+    color: var(--accent-light);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--background-light);
+    text-decoration: underline;
+}
+

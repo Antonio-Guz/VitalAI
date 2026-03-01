@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalAI - Hábitos</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/habitos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Header -->
+        <div class="habitos-header">
+            <div class="header-title">
+                <h2>Mis Hábitos Diarios 📋</h2>
+                <p>Construye una mejor versión de ti mismo, un hábito a la vez</p>
+            </div>
+            <button class="btn-primary" id="btnNuevoHabito">
+                <i class="fas fa-plus"></i>
+                Nuevo hábito
+            </button>
+        </div>
+
+        <!-- Progreso general -->
+        <div class="progreso-general">
+            <div class="progreso-card">
+                <div class="progreso-header">
+                    <span>Progreso de hoy</span>
+                    <span id="progresoPorcentaje">0%</span>
+                </div>
+                <div class="progreso-bar">
+                    <div class="progreso-fill" id="progresoFill" style="width: 0%"></div>
+                </div>
+                <div class="progreso-stats">
+                    <span id="habitosCompletados">0</span> de <span id="totalHabitos">0</span> hábitos completados
+                </div>
+            </div>
+            
+            <div class="racha-card">
+                <i class="fas fa-fire"></i>
+                <div class="racha-info">
+                    <span class="racha-numero" id="rachaActual">0</span>
+                    <span class="racha-label">días seguidos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filtros-container">
+            <button class="filtro-btn active" data-filtro="todos">Todos</button>
+            <button class="filtro-btn" data-filtro="pendientes">Pendientes</button>
+            <button class="filtro-btn" data-filtro="completados">Completados</button>
+        </div>
+
+        <!-- Lista de hábitos -->
+        <div class="habitos-list" id="habitosList">
+            <!-- Se llenará con JS -->
+        </div>
+
+        <!-- Modal para nuevo hábito -->
+        <div id="modalNuevoHabito" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Crear nuevo hábito</h3>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+                
+                <form id="formNuevoHabito">
+                    <div class="form-group">
+                        <label for="habitoNombre">Nombre del hábito</label>
+                        <input type="text" id="habitoNombre" placeholder="Ej: Tomar agua, Meditar, Leer..." required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="habitoDescripcion">Descripción (opcional)</label>
+                        <textarea id="habitoDescripcion" rows="2" placeholder="¿Por qué quieres crear este hábito?"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="habitoFrecuencia">Frecuencia</label>
+                            <select id="habitoFrecuencia">
+                                <option value="diario">Diario</option>
+                                <option value="semanal">Semanal</option>
+                                <option value="personalizado">Personalizado</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group half">
+                            <label for="habitoHora">Hora recomendada</label>
+                            <input type="time" id="habitoHora" value="08:00">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Días de la semana</label>
+                        <div class="dias-semana">
+                            <label class="dia-checkbox">
+                                <input type="checkbox" name="dias" value="Lun" checked> L
+                            </label>
+                            <label class="dia-checkbox">
+                                <input type="checkbox" name="dias" value="Mar" checked> M
+                            </label>
+                            <label class="dia-checkbox">
+                                <input type="checkbox" name="dias" value="Mié" checked> M
+                            </label>
+                            <label class="dia-checkbox">
+                                <input type="checkbox" name="dias" value="Jue" checked> J
+                            </label>
+                            <label class="dia-checkbox">
+                                <input type="checkbox" name="dias" value="Vie" checked> V
+                            </label>
+                            <label class="dia-checkbox">
+                                <input type="checkbox" name="dias" value="Sáb" checked> S
+                            </label>
+                            <label class="dia-checkbox">
+                                <input type="checkbox" name="dias" value="Dom" checked> D
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="habitoRecordatorio" checked>
+                            <span class="checkmark"></span>
+                            <span>Recordarme diariamente</span>
+                        </label>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" id="cancelarModal">Cancelar</button>
+                        <button type="submit" class="btn-primary">Crear hábito</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal de edición -->
+        <div id="modalEditarHabito" class="modal">
+            <!-- Similar al de crear pero con datos cargados -->
+        </div>
+    </div>
+
+    <script src="../js/habitos.js"></script>
+</body>
+</html>

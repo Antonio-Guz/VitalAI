@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalAI - Actividad Física</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/actividad-fisica.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Header con saludo y fecha -->
+        <div class="activity-header">
+            <div class="header-title">
+                <h2>¡Hora de moverse! 💪</h2>
+                <p>Tu progreso de actividad física de hoy</p>
+            </div>
+            <div class="date-badge">
+                <i class="fas fa-calendar-alt"></i>
+                <span id="currentDate"></span>
+            </div>
+        </div>
+
+        <!-- Tarjetas de resumen -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="caloriasHoy">0</h3>
+                    <p>Calorías hoy</p>
+                    <small>Meta: 500</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="minutosHoy">0</h3>
+                    <p>Minutos activos</p>
+                    <small>Meta: 30 min</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-shoe-prints"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="pasosHoy">0</h3>
+                    <p>Pasos hoy</p>
+                    <small>Meta: 10,000</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="diasConsecutivos">0</h3>
+                    <p>Días seguidos</p>
+                    <small>Tu récord</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rutina del día -->
+        <div class="routine-section">
+            <div class="routine-header">
+                <h3>
+                    <i class="fas fa-dumbbell"></i>
+                    Rutina recomendada para hoy
+                </h3>
+                <div class="routine-badge">
+                    <i class="fas fa-clock"></i>
+                    <span id="tiempoRutina">30 min</span>
+                </div>
+            </div>
+
+            <div class="routine-card">
+                <div class="routine-video">
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                        <p>Video demostrativo</p>
+                        <small>Rutina de hoy</small>
+                    </div>
+                </div>
+
+                <div class="routine-exercises">
+                    <h4>Ejercicios:</h4>
+                    <ul class="exercises-list" id="exercisesList">
+                        <!-- Se llenará con JS -->
+                    </ul>
+                    
+                    <div class="routine-actions">
+                        <button class="btn-primary" id="marcarCompletado">
+                            <i class="fas fa-check"></i>
+                            Marcar como completado
+                        </button>
+                        <button class="btn-secondary" id="verMasTarde">
+                            <i class="fas fa-clock"></i>
+                            Ver más tarde
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de ejercicios recomendados -->
+        <div class="recommended-section">
+            <div class="section-header">
+                <h3>
+                    <i class="fas fa-star"></i>
+                    Ejercicios recomendados para ti
+                </h3>
+                <a href="#" class="view-all">Ver todos <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="exercises-grid" id="recommendedExercises">
+                <!-- Se llenará con JS -->
+            </div>
+        </div>
+
+        <!-- Calendario semanal -->
+        <div class="calendar-section">
+            <div class="section-header">
+                <h3>
+                    <i class="fas fa-calendar-week"></i>
+                    Actividad esta semana
+                </h3>
+                <div class="week-navigation">
+                    <button class="nav-btn" id="prevWeek"><i class="fas fa-chevron-left"></i></button>
+                    <span id="weekRange">Semana actual</span>
+                    <button class="nav-btn" id="nextWeek"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="week-grid" id="weekGrid">
+                <!-- Se llenará con JS -->
+            </div>
+        </div>
+
+        <!-- Historial de actividades -->
+        <div class="history-section">
+            <div class="section-header">
+                <h3>
+                    <i class="fas fa-history"></i>
+                    Actividades recientes
+                </h3>
+            </div>
+
+            <div class="history-list" id="activityHistory">
+                <!-- Se llenará con JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/actividad-fisica.js"></script>
+</body>
+</html>
