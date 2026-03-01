@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalAI - Bienestar Emocional</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/bienestar-emocional.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.min.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Header -->
+        <div class="bienestar-header">
+            <div class="header-title">
+                <h2>Bienestar Emocional 🧘</h2>
+                <p>Encuentra paz, equilibrio y armonía en tu día a día</p>
+            </div>
+            <div class="header-quote" id="fraseMotivacional">
+                <i class="fas fa-quote-left"></i>
+                <span>Cargando frase inspiradora...</span>
+            </div>
+        </div>
+
+        <!-- Estado de ánimo actual -->
+        <div class="estado-animo-section">
+            <h3><i class="fas fa-smile"></i> ¿Cómo te sientes hoy?</h3>
+            <div class="estado-animo-grid" id="estadoAnimoGrid">
+                <button class="animo-btn" data-animo="feliz">
+                    <i class="fas fa-smile-beam"></i>
+                    <span>Feliz</span>
+                </button>
+                <button class="animo-btn" data-animo="calmado">
+                    <i class="fas fa-smile"></i>
+                    <span>Calmado</span>
+                </button>
+                <button class="animo-btn" data-animo="neutral">
+                    <i class="fas fa-meh"></i>
+                    <span>Neutral</span>
+                </button>
+                <button class="animo-btn" data-animo="cansado">
+                    <i class="fas fa-tired"></i>
+                    <span>Cansado</span>
+                </button>
+                <button class="animo-btn" data-animo="estresado">
+                    <i class="fas fa-frown"></i>
+                    <span>Estresado</span>
+                </button>
+                <button class="animo-btn" data-animo="triste">
+                    <i class="fas fa-sad-tear"></i>
+                    <span>Triste</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid principal -->
+        <div class="bienestar-grid">
+            <!-- Meditación guiada -->
+            <div class="bienestar-card meditacion-card">
+                <div class="card-header">
+                    <i class="fas fa-brain"></i>
+                    <h3>Meditación Guiada</h3>
+                    <span class="badge">Recomendado</span>
+                </div>
+                <div class="meditacion-lista" id="meditacionLista">
+                    <!-- Se llenará con JS -->
+                </div>
+                <button class="btn-ver-mas">Ver todas las meditaciones <i class="fas fa-arrow-right"></i></button>
+            </div>
+
+            <!-- Ejercicios de respiración -->
+            <div class="bienestar-card respiracion-card">
+                <div class="card-header">
+                    <i class="fas fa-lungs"></i>
+                    <h3>Ejercicios de Respiración</h3>
+                </div>
+                <div class="respiracion-lista" id="respiracionLista">
+                    <!-- Se llenará con JS -->
+                </div>
+            </div>
+
+            <!-- Seguimiento emocional -->
+            <div class="bienestar-card seguimiento-card">
+                <div class="card-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Tu Estado de Ánimo</h3>
+                </div>
+                <canvas id="estadoAnimoChart" class="animo-chart"></canvas>
+                <div class="seguimiento-stats" id="seguimientoStats">
+                    <!-- Se llenará con JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de recursos -->
+        <div class="recursos-section">
+            <h3><i class="fas fa-book-open"></i> Recursos para tu bienestar</h3>
+            <div class="recursos-grid" id="recursosGrid">
+                <!-- Se llenará con JS -->
+            </div>
+        </div>
+
+        <!-- Sección de afirmaciones positivas -->
+        <div class="afirmaciones-section">
+            <div class="afirmaciones-header">
+                <h3><i class="fas fa-star"></i> Afirmaciones positivas</h3>
+                <button class="btn-refrescar" id="nuevaAfirmacionBtn">
+                    <i class="fas fa-sync-alt"></i> Nueva afirmación
+                </button>
+            </div>
+            <div class="afirmacion-card" id="afirmacionCard">
+                <i class="fas fa-quote-left"></i>
+                <p id="afirmacionTexto">Soy capaz de manejar cualquier desafío que se presente hoy.</p>
+                <i class="fas fa-quote-right"></i>
+            </div>
+        </div>
+
+        <!-- Modal de meditación -->
+        <div id="modalMeditacion" class="modal">
+            <div class="modal-content meditacion-modal">
+                <div class="modal-header">
+                    <h3 id="modalMeditacionTitulo">Meditación</h3>
+                    <button class="modal-close" id="closeMeditacionModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="meditacion-player">
+                        <div class="player-wave">
+                            <canvas id="waveCanvas"></canvas>
+                        </div>
+                        <div class="player-timer" id="playerTimer">05:00</div>
+                        <div class="player-controls">
+                            <button class="player-btn" id="playPauseBtn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="player-btn" id="stopBtn">
+                                <i class="fas fa-stop"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="meditacion-instrucciones" id="meditacionInstrucciones">
+                        <p>Siéntate en una posición cómoda, cierra los ojos y concéntrate en tu respiración.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/bienestar-emocional.js"></script>
+</body>
+</html>

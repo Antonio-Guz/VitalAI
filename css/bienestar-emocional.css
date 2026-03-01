@@ -1,0 +1,655 @@
+/* bienestar-emocional.css - Estilos para el módulo de bienestar emocional */
+
+.page-container {
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HEADER ===== */
+.bienestar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.header-title h2 {
+    font-size: 2rem;
+    color: var(--background-light);
+    margin-bottom: 5px;
+}
+
+.header-title p {
+    color: var(--accent-light);
+    font-size: 1rem;
+}
+
+.header-quote {
+    background-color: var(--accent-dark);
+    padding: 15px 25px;
+    border-radius: 50px;
+    color: var(--accent-light);
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 400px;
+}
+
+.header-quote i {
+    color: var(--accent-medium);
+    font-size: 1.1rem;
+}
+
+/* ===== ESTADO DE ÁNIMO ===== */
+.estado-animo-section {
+    background-color: var(--accent-dark);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.estado-animo-section h3 {
+    color: var(--background-light);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.estado-animo-section h3 i {
+    color: var(--accent-medium);
+}
+
+.estado-animo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.animo-btn {
+    background-color: var(--secondary-dark);
+    border: 2px solid transparent;
+    border-radius: var(--border-radius);
+    padding: 15px 10px;
+    color: var(--accent-light);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.animo-btn i {
+    font-size: 2rem;
+}
+
+.animo-btn span {
+    font-size: 0.9rem;
+}
+
+.animo-btn:hover {
+    border-color: var(--accent-medium);
+    transform: translateY(-4px);
+}
+
+.animo-btn.selected {
+    background-color: var(--accent-medium);
+    color: var(--text-light);
+    border-color: var(--accent-light);
+}
+
+/* ===== GRID PRINCIPAL ===== */
+.bienestar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.bienestar-card {
+    background-color: var(--accent-dark);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bienestar-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.card-header i {
+    font-size: 1.5rem;
+    color: var(--accent-medium);
+}
+
+.card-header h3 {
+    color: var(--background-light);
+    font-size: 1.1rem;
+    flex: 1;
+}
+
+.badge {
+    background-color: var(--accent-medium);
+    color: var(--text-light);
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* ===== MEDITACIÓN ===== */
+.meditacion-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.meditacion-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    background-color: var(--secondary-dark);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.meditacion-item:hover {
+    transform: translateX(4px);
+    background-color: var(--accent-medium);
+}
+
+.meditacion-item:hover .meditacion-info h4,
+.meditacion-item:hover .meditacion-info p {
+    color: var(--text-light);
+}
+
+.meditacion-icon {
+    width: 45px;
+    height: 45px;
+    background-color: var(--accent-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.meditacion-icon i {
+    font-size: 1.3rem;
+    color: var(--accent-light);
+}
+
+.meditacion-info {
+    flex: 1;
+}
+
+.meditacion-info h4 {
+    color: var(--background-light);
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.meditacion-info p {
+    color: var(--accent-light);
+    font-size: 0.85rem;
+}
+
+.meditacion-duracion {
+    color: var(--accent-medium);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-ver-mas {
+    background: none;
+    border: none;
+    color: var(--accent-light);
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px;
+    transition: color 0.3s ease;
+    width: 100%;
+    justify-content: center;
+}
+
+.btn-ver-mas:hover {
+    color: var(--background-light);
+}
+
+/* ===== RESPIRACIÓN ===== */
+.respiracion-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.respiracion-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    background-color: var(--secondary-dark);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.respiracion-item:hover {
+    transform: translateX(4px);
+    background-color: var(--accent-medium);
+}
+
+.respiracion-item:hover .respiracion-info h4,
+.respiracion-item:hover .respiracion-info p {
+    color: var(--text-light);
+}
+
+.respiracion-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--accent-medium), var(--accent-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.respiracion-icon i {
+    color: white;
+    font-size: 1.2rem;
+}
+
+.respiracion-info {
+    flex: 1;
+}
+
+.respiracion-info h4 {
+    color: var(--background-light);
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.respiracion-info p {
+    color: var(--accent-light);
+    font-size: 0.85rem;
+}
+
+/* ===== SEGUIMIENTO EMOCIONAL ===== */
+.animo-chart {
+    max-height: 200px;
+    margin: 20px 0;
+}
+
+.seguimiento-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+
+.stat-item {
+    padding: 10px;
+    background-color: var(--secondary-dark);
+    border-radius: var(--border-radius-sm);
+}
+
+.stat-valor {
+    display: block;
+    color: var(--background-light);
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.stat-label {
+    color: var(--accent-light);
+    font-size: 0.8rem;
+}
+
+/* ===== RECURSOS ===== */
+.recursos-section {
+    margin-bottom: 30px;
+}
+
+.recursos-section h3 {
+    color: var(--background-light);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.recursos-section h3 i {
+    color: var(--accent-medium);
+}
+
+.recursos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.recurso-card {
+    background-color: var(--accent-dark);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.recurso-card:hover {
+    transform: translateX(4px);
+    background-color: var(--secondary-dark);
+}
+
+.recurso-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--accent-medium), var(--accent-light));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.recurso-icon i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+.recurso-info h4 {
+    color: var(--background-light);
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.recurso-info p {
+    color: var(--accent-light);
+    font-size: 0.85rem;
+}
+
+/* ===== AFIRMACIONES ===== */
+.afirmaciones-section {
+    background: linear-gradient(135deg, var(--accent-dark), var(--secondary-dark));
+    border-radius: var(--border-radius);
+    padding: 30px;
+}
+
+.afirmaciones-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.afirmaciones-header h3 {
+    color: var(--background-light);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.afirmaciones-header h3 i {
+    color: var(--accent-medium);
+}
+
+.btn-refrescar {
+    background-color: var(--accent-medium);
+    color: var(--text-light);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-refrescar:hover {
+    background-color: var(--accent-light);
+    color: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+.afirmacion-card {
+    background-color: var(--secondary-dark);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    animation: fadeIn 0.5s ease;
+}
+
+.afirmacion-card i {
+    color: var(--accent-medium);
+    font-size: 1.5rem;
+    opacity: 0.5;
+}
+
+.afirmacion-card i:first-child {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.afirmacion-card i:last-child {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+}
+
+.afirmacion-card p {
+    color: var(--background-light);
+    font-size: 1.5rem;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+    font-style: italic;
+}
+
+/* ===== MODAL ===== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--accent-dark);
+    border-radius: var(--border-radius);
+    max-width: 500px;
+    width: 90%;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--secondary-dark);
+}
+
+.modal-header h3 {
+    color: var(--background-light);
+    font-size: 1.3rem;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: var(--accent-light);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+    color: var(--background-light);
+}
+
+.modal-body {
+    padding: 30px 20px;
+}
+
+/* ===== PLAYER DE MEDITACIÓN ===== */
+.meditacion-player {
+    text-align: center;
+}
+
+.player-wave {
+    background-color: var(--secondary-dark);
+    border-radius: var(--border-radius);
+    height: 100px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.player-timer {
+    font-size: 3rem;
+    color: var(--background-light);
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.player-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.player-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--accent-medium);
+    border: none;
+    color: var(--text-light);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.player-btn:hover {
+    background-color: var(--accent-light);
+    transform: scale(1.1);
+}
+
+.meditacion-instrucciones {
+    background-color: var(--secondary-dark);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    color: var(--accent-light);
+    line-height: 1.6;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .bienestar-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .header-quote {
+        width: 100%;
+        max-width: none;
+    }
+    
+    .estado-animo-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .bienestar-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .afirmacion-card p {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .estado-animo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .animo-btn {
+        padding: 10px;
+    }
+    
+    .recursos-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .afirmacion-card {
+        padding: 30px 20px;
+    }
+    
+    .afirmacion-card p {
+        font-size: 1rem;
+    }
+    
+    .player-timer {
+        font-size: 2rem;
+    }
+}

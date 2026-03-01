@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalAI - Perfil</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/perfil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Header -->
+        <div class="perfil-header">
+            <div class="header-title">
+                <h2>Mi Perfil 👤</h2>
+                <p>Gestiona tu información personal y preferencias</p>
+            </div>
+            <button class="btn-editar" id="btnEditarPerfil">
+                <i class="fas fa-edit"></i>
+                Editar perfil
+            </button>
+        </div>
+
+        <!-- Grid principal -->
+        <div class="perfil-grid">
+            <!-- Columna izquierda - Foto y datos básicos -->
+            <div class="perfil-col izquierda">
+                <!-- Foto de perfil -->
+                <div class="foto-section">
+                    <div class="foto-container">
+                        <img src="https://via.placeholder.com/150" alt="Foto de perfil" id="fotoPerfil">
+                        <button class="btn-cambiar-foto" id="btnCambiarFoto">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <h3 id="nombrePerfil">Usuario Ejemplo</h3>
+                    <p id="emailPerfil">usuario@email.com</p>
+                    <p class="membresia" id="membresiaPerfil">Miembro desde 2026</p>
+                </div>
+
+                <!-- Estadísticas personales -->
+                <div class="stats-personales">
+                    <h4><i class="fas fa-chart-simple"></i> Mis estadísticas</h4>
+                    <div class="stat-item">
+                        <span class="stat-label">Edad:</span>
+                        <span class="stat-valor" id="edadUsuario">30 años</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Género:</span>
+                        <span class="stat-valor" id="generoUsuario">Masculino</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Peso:</span>
+                        <span class="stat-valor" id="pesoUsuario">75 kg</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Altura:</span>
+                        <span class="stat-valor" id="alturaUsuario">1.75 m</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">IMC:</span>
+                        <span class="stat-valor" id="imcUsuario">24.5</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna derecha - Información detallada -->
+            <div class="perfil-col derecha">
+                <!-- Preferencias de actividad -->
+                <div class="preferencias-section">
+                    <h4><i class="fas fa-heart"></i> Preferencias de actividad</h4>
+                    
+                    <div class="preferencia-item">
+                        <span class="preferencia-label">Nivel de actividad:</span>
+                        <span class="preferencia-valor" id="nivelActividad">Moderado (3-4 días/semana)</span>
+                    </div>
+                    
+                    <div class="preferencia-item">
+                        <span class="preferencia-label">Objetivo principal:</span>
+                        <span class="preferencia-valor" id="objetivoPrincipal">Mejorar salud general</span>
+                    </div>
+                    
+                    <div class="preferencia-item">
+                        <span class="preferencia-label">Tiempo disponible:</span>
+                        <span class="preferencia-valor" id="tiempoDisponible">30 min/día</span>
+                    </div>
+                    
+                    <div class="preferencia-item">
+                        <span class="preferencia-label">Deportes favoritos:</span>
+                        <span class="preferencia-valor" id="deportesFavoritos">Caminar, Yoga, Natación</span>
+                    </div>
+                </div>
+
+                <!-- Metas personales -->
+                <div class="metas-personales">
+                    <h4><i class="fas fa-bullseye"></i> Mis metas</h4>
+                    
+                    <div class="meta-item">
+                        <div class="meta-header">
+                            <span class="meta-nombre">Perder peso</span>
+                            <span class="meta-progreso">3/5 kg</span>
+                        </div>
+                        <div class="meta-barra">
+                            <div class="meta-barra-fill" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="meta-item">
+                        <div class="meta-header">
+                            <span class="meta-nombre">Correr 5k</span>
+                            <span class="meta-progreso">2/5 km</span>
+                        </div>
+                        <div class="meta-barra">
+                            <div class="meta-barra-fill" style="width: 40%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="meta-item">
+                        <div class="meta-header">
+                            <span class="meta-nombre">Meditar diario</span>
+                            <span class="meta-progreso">15/30 días</span>
+                        </div>
+                        <div class="meta-barra">
+                            <div class="meta-barra-fill" style="width: 50%;"></div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-agregar-meta" id="btnAgregarMeta">
+                        <i class="fas fa-plus"></i> Agregar meta
+                    </button>
+                </div>
+
+                <!-- Configuración de cuenta -->
+                <div class="config-section">
+                    <h4><i class="fas fa-cog"></i> Configuración de cuenta</h4>
+                    
+                    <div class="config-item">
+                        <span class="config-label">Notificaciones:</span>
+                        <label class="switch">
+                            <input type="checkbox" id="notificacionesToggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="config-item">
+                        <span class="config-label">Recordatorios diarios:</span>
+                        <label class="switch">
+                            <input type="checkbox" id="recordatoriosToggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="config-item">
+                        <span class="config-label">Modo oscuro:</span>
+                        <label class="switch">
+                            <input type="checkbox" id="darkModeToggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="config-item">
+                        <span class="config-label">Idioma:</span>
+                        <select class="config-select" id="idiomaSelect">
+                            <option value="es" selected>Español</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="acciones-section">
+            <button class="btn-secundario" id="btnCambiarContrasena">
+                <i class="fas fa-key"></i>
+                Cambiar contraseña
+            </button>
+            <button class="btn-secundario" id="btnExportarDatos">
+                <i class="fas fa-download"></i>
+                Exportar mis datos
+            </button>
+            <button class="btn-peligro" id="btnEliminarCuenta">
+                <i class="fas fa-trash"></i>
+                Eliminar cuenta
+            </button>
+        </div>
+
+        <!-- Modal de edición -->
+        <div id="modalEditarPerfil" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Editar perfil</h3>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+                
+                <form id="formEditarPerfil">
+                    <div class="form-group">
+                        <label for="editNombre">Nombre completo</label>
+                        <input type="text" id="editNombre" value="Usuario Ejemplo">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editEmail">Correo electrónico</label>
+                        <input type="email" id="editEmail" value="usuario@email.com">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="editEdad">Edad</label>
+                            <input type="number" id="editEdad" value="30">
+                        </div>
+                        
+                        <div class="form-group half">
+                            <label for="editGenero">Género</label>
+                            <select id="editGenero">
+                                <option value="masculino" selected>Masculino</option>
+                                <option value="femenino">Femenino</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="editPeso">Peso (kg)</label>
+                            <input type="number" id="editPeso" value="75" step="0.1">
+                        </div>
+                        
+                        <div class="form-group half">
+                            <label for="editAltura">Altura (cm)</label>
+                            <input type="number" id="editAltura" value="175">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editNivelActividad">Nivel de actividad</label>
+                        <select id="editNivelActividad">
+                            <option value="sedentario">Sedentario (poco ejercicio)</option>
+                            <option value="ligero" selected>Ligero (1-2 días/semana)</option>
+                            <option value="moderado">Moderado (3-4 días/semana)</option>
+                            <option value="activo">Activo (5+ días/semana)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editObjetivo">Objetivo principal</label>
+                        <select id="editObjetivo">
+                            <option value="perder-peso">Perder peso</option>
+                            <option value="ganar-musculo">Ganar músculo</option>
+                            <option value="mejorar-salud" selected>Mejorar salud general</option>
+                            <option value="reducir-estres">Reducir estrés</option>
+                        </select>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancelar" id="cancelarModal">Cancelar</button>
+                        <button type="submit" class="btn-guardar">Guardar cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/perfil.js"></script>
+</body>
+</html>

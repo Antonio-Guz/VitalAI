@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalAI - Inicio</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/dashboard-inicio.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Header de bienvenida -->
+        <div class="welcome-header">
+            <div class="welcome-text">
+                <h2>¡Bienvenido de nuevo, <span id="userNameDisplay">Usuario</span>! 👋</h2>
+                <p id="fechaActual"></p>
+            </div>
+            <div class="welcome-quote" id="fraseMotivacional">
+                <i class="fas fa-quote-left"></i>
+                <span>Cargando frase inspiradora...</span>
+            </div>
+        </div>
+
+        <!-- Tarjetas de progreso rápido -->
+        <div class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(255, 107, 107, 0.1);">
+                    <i class="fas fa-fire" style="color: #ff6b6b;"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="rachaActual">7</span>
+                    <span class="stat-label">días seguidos</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(0, 200, 81, 0.1);">
+                    <i class="fas fa-check-circle" style="color: #00C851;"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="habitosHoy">3/5</span>
+                    <span class="stat-label">hábitos hoy</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(74, 92, 106, 0.1);">
+                    <i class="fas fa-clock" style="color: var(--accent-medium);"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="minutosHoy">45</span>
+                    <span class="stat-label">minutos activos</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(255, 187, 51, 0.1);">
+                    <i class="fas fa-trophy" style="color: #ffbb33;"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="logrosTotal">12</span>
+                    <span class="stat-label">logros</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid de módulos principales -->
+        <div class="modulos-grid">
+            <!-- Módulo: Actividad Física -->
+            <div class="modulo-card" onclick="window.location.href='actividad-fisica.html'">
+                <div class="modulo-icon" style="background: linear-gradient(135deg, #4A5C6A, #253745);">
+                    <i class="fas fa-running"></i>
+                </div>
+                <div class="modulo-content">
+                    <h3>Actividad Física</h3>
+                    <p>Rutina recomendada para hoy</p>
+                    <div class="modulo-progress">
+                        <span class="progress-label">Progreso diario</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%;"></div>
+                        </div>
+                        <span class="progress-value">60%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo: Hábitos -->
+            <div class="modulo-card" onclick="window.location.href='habitos.html'">
+                <div class="modulo-icon" style="background: linear-gradient(135deg, #00C851, #00993d);">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="modulo-content">
+                    <h3>Hábitos</h3>
+                    <p>Tus hábitos para hoy</p>
+                    <div class="habitos-preview" id="habitosPreview">
+                        <span class="habito-preview-item" style="background: rgba(0, 200, 81, 0.2);">
+                            <i class="fas fa-check-circle" style="color: #00C851;"></i> Agua
+                        </span>
+                        <span class="habito-preview-item" style="background: rgba(0, 200, 81, 0.2);">
+                            <i class="fas fa-check-circle" style="color: #00C851;"></i> Meditar
+                        </span>
+                        <span class="habito-preview-item">+3 más</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo: Progreso -->
+            <div class="modulo-card" onclick="window.location.href='progreso.html'">
+                <div class="modulo-icon" style="background: linear-gradient(135deg, #ffbb33, #ff9800);">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="modulo-content">
+                    <h3>Progreso</h3>
+                    <p>Resumen de la semana</p>
+                    <div class="minigrafico">
+                        <span class="barra" style="height: 30px;"></span>
+                        <span class="barra" style="height: 45px;"></span>
+                        <span class="barra" style="height: 25px;"></span>
+                        <span class="barra" style="height: 60px;"></span>
+                        <span class="barra" style="height: 40px;"></span>
+                        <span class="barra" style="height: 35px;"></span>
+                        <span class="barra" style="height: 55px;"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo: Bienestar Emocional -->
+            <div class="modulo-card" onclick="window.location.href='bienestar-emocional.html'">
+                <div class="modulo-icon" style="background: linear-gradient(135deg, #9BA8AB, #4A5C6A);">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="modulo-content">
+                    <h3>Bienestar Emocional</h3>
+                    <p>Meditación recomendada</p>
+                    <div class="meditacion-preview">
+                        <i class="fas fa-play-circle"></i>
+                        <span>5 min de calma</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de recordatorios y próximos eventos -->
+        <div class="recordatorios-section">
+            <h3><i class="fas fa-bell"></i> Recordatorios para hoy</h3>
+            <div class="recordatorios-grid" id="recordatoriosLista">
+                <div class="recordatorio-item">
+                    <input type="checkbox" id="recordatorio1" checked>
+                    <label for="recordatorio1">Beber agua (8 vasos)</label>
+                    <span class="recordatorio-hora">Cada 2 horas</span>
+                </div>
+                <div class="recordatorio-item">
+                    <input type="checkbox" id="recordatorio2">
+                    <label for="recordatorio2">Meditación matutina</label>
+                    <span class="recordatorio-hora">8:00 AM</span>
+                </div>
+                <div class="recordatorio-item">
+                    <input type="checkbox" id="recordatorio3">
+                    <label for="recordatorio3">Rutina de ejercicio</label>
+                    <span class="recordatorio-hora">6:00 PM</span>
+                </div>
+                <div class="recordatorio-item">
+                    <input type="checkbox" id="recordatorio4">
+                    <label for="recordatorio4">Lectura (20 páginas)</label>
+                    <span class="recordatorio-hora">10:00 PM</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Frase del día destacada -->
+        <div class="frase-destacada">
+            <i class="fas fa-quote-right"></i>
+            <p>"El secreto de tu futuro está oculto en tu rutina diaria"</p>
+            <span>- Mike Murdock</span>
+        </div>
+    </div>
+
+    <script src="../js/dashboard-inicio.js"></script>
+</body>
+</html>

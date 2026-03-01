@@ -1,0 +1,628 @@
+/* perfil.css - Estilos para el módulo de perfil */
+
+.page-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HEADER ===== */
+.perfil-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header-title h2 {
+    font-size: 2rem;
+    color: var(--background-light);
+    margin-bottom: 5px;
+}
+
+.header-title p {
+    color: var(--accent-light);
+    font-size: 1rem;
+}
+
+.btn-editar {
+    background-color: var(--accent-medium);
+    color: var(--text-light);
+    border: none;
+    padding: 12px 24px;
+    border-radius: var(--border-radius-sm);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-editar:hover {
+    background-color: var(--accent-light);
+    color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* ===== GRID PRINCIPAL ===== */
+.perfil-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+/* ===== COLUMNA IZQUIERDA ===== */
+.perfil-col.izquierda {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Foto de perfil */
+.foto-section {
+    background-color: var(--accent-dark);
+    border-radius: var(--border-radius);
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.foto-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+}
+
+.foto-container img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--accent-medium);
+}
+
+.btn-cambiar-foto {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--accent-medium);
+    border: 2px solid var(--background-light);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-cambiar-foto:hover {
+    background-color: var(--accent-light);
+    transform: scale(1.1);
+}
+
+.foto-section h3 {
+    color: var(--background-light);
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.foto-section p {
+    color: var(--accent-light);
+    margin-bottom: 5px;
+}
+
+.membresia {
+    font-size: 0.9rem;
+    color: var(--accent-medium);
+    margin-top: 10px;
+}
+
+/* Estadísticas personales */
+.stats-personales {
+    background-color: var(--accent-dark);
+    border-radius: var(--border-radius);
+    padding: 20px;
+}
+
+.stats-personales h4 {
+    color: var(--background-light);
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stats-personales h4 i {
+    color: var(--accent-medium);
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--secondary-dark);
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    color: var(--accent-light);
+    font-size: 0.95rem;
+}
+
+.stat-valor {
+    color: var(--background-light);
+    font-weight: 500;
+}
+
+/* ===== COLUMNA DERECHA ===== */
+.perfil-col.derecha {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Preferencias */
+.preferencias-section {
+    background-color: var(--accent-dark);
+    border-radius: var(--border-radius);
+    padding: 20px;
+}
+
+.preferencias-section h4 {
+    color: var(--background-light);
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.preferencias-section h4 i {
+    color: var(--accent-medium);
+}
+
+.preferencia-item {
+    display: flex;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--secondary-dark);
+}
+
+.preferencia-item:last-child {
+    border-bottom: none;
+}
+
+.preferencia-label {
+    width: 140px;
+    color: var(--accent-light);
+    font-size: 0.95rem;
+}
+
+.preferencia-valor {
+    flex: 1;
+    color: var(--background-light);
+    font-weight: 500;
+}
+
+/* Metas personales */
+.metas-personales {
+    background-color: var(--accent-dark);
+    border-radius: var(--border-radius);
+    padding: 20px;
+}
+
+.metas-personales h4 {
+    color: var(--background-light);
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.metas-personales h4 i {
+    color: var(--accent-medium);
+}
+
+.meta-item {
+    margin-bottom: 20px;
+}
+
+.meta-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.meta-nombre {
+    color: var(--background-light);
+    font-size: 0.95rem;
+}
+
+.meta-progreso {
+    color: var(--accent-light);
+    font-size: 0.9rem;
+}
+
+.meta-barra {
+    height: 8px;
+    background-color: var(--secondary-dark);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.meta-barra-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-medium), var(--accent-light));
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.btn-agregar-meta {
+    width: 100%;
+    background-color: var(--secondary-dark);
+    color: var(--accent-light);
+    border: 2px dashed var(--accent-medium);
+    padding: 12px;
+    border-radius: var(--border-radius-sm);
+    margin-top: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-agregar-meta:hover {
+    background-color: var(--accent-medium);
+    color: var(--text-light);
+    border-color: var(--accent-light);
+}
+
+/* Configuración */
+.config-section {
+    background-color: var(--accent-dark);
+    border-radius: var(--border-radius);
+    padding: 20px;
+}
+
+.config-section h4 {
+    color: var(--background-light);
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.config-section h4 i {
+    color: var(--accent-medium);
+}
+
+.config-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--secondary-dark);
+}
+
+.config-item:last-child {
+    border-bottom: none;
+}
+
+.config-label {
+    color: var(--background-light);
+    font-size: 0.95rem;
+}
+
+/* Toggle switches */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 22px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--secondary-dark);
+    transition: .3s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 2px;
+    bottom: 2px;
+    background-color: var(--accent-light);
+    transition: .3s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--accent-medium);
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+    background-color: var(--background-light);
+}
+
+.config-select {
+    background-color: var(--secondary-dark);
+    color: var(--text-light);
+    border: 1px solid var(--accent-medium);
+    padding: 6px 12px;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* ===== BOTONES DE ACCIÓN ===== */
+.acciones-section {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--accent-light);
+    border: 1px solid var(--accent-medium);
+    padding: 10px 20px;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-secundario:hover {
+    background-color: var(--accent-medium);
+    color: var(--text-light);
+}
+
+.btn-peligro {
+    background-color: transparent;
+    color: #ff6b6b;
+    border: 1px solid #ff6b6b;
+    padding: 10px 20px;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-peligro:hover {
+    background-color: #ff6b6b;
+    color: white;
+}
+
+/* ===== MODAL ===== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--accent-dark);
+    border-radius: var(--border-radius);
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--secondary-dark);
+    position: sticky;
+    top: 0;
+    background-color: var(--accent-dark);
+}
+
+.modal-header h3 {
+    color: var(--background-light);
+    font-size: 1.3rem;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: var(--accent-light);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+    color: var(--background-light);
+}
+
+/* ===== FORMULARIO ===== */
+#formEditarPerfil {
+    padding: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--background-light);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--secondary-dark);
+    border: 2px solid transparent;
+    border-radius: var(--border-radius-sm);
+    color: var(--text-light);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent-medium);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.btn-cancelar {
+    flex: 1;
+    background-color: transparent;
+    color: var(--accent-light);
+    border: 1px solid var(--accent-medium);
+    padding: 12px;
+    border-radius: var(--border-radius-sm);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cancelar:hover {
+    background-color: var(--accent-medium);
+    color: var(--text-light);
+}
+
+.btn-guardar {
+    flex: 2;
+    background-color: var(--accent-medium);
+    color: var(--text-light);
+    border: none;
+    padding: 12px;
+    border-radius: var(--border-radius-sm);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-guardar:hover {
+    background-color: var(--accent-light);
+    color: var(--primary-dark);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .perfil-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .acciones-section {
+        flex-direction: column;
+    }
+    
+    .btn-secundario,
+    .btn-peligro {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .perfil-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .btn-editar {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .preferencia-item {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .preferencia-label {
+        width: 100%;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
